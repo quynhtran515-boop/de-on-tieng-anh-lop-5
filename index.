@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Ôn Tiếng Anh Lớp 5</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #1e3a8a;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+        .btn {
+            display: block;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ÔN TẬP TIẾNG ANH LỚP 5</h1>
+        <p>Các em hãy chọn đề bên dưới để bắt đầu làm bài:</p>
+        
+        <a href="de1.html" class="btn">Làm Đề 1</a>
+        <a href="de2.html" class="btn">Làm Đề 2</a>
+        <a href="de3.html" class="btn">Làm Đề 3</a>
+        <a href="de4.html" class="btn">Làm Đề 4</a>
+        <a href="de5.html" class="btn">Làm Đề 5</a>
+    </div>
+</body>
+</html>
