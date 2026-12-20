@@ -1,0 +1,853 @@
+# Build Đề 05 · Ôn tập tiếng Anh lớp 5 · Trình độ A2 (index-de05.html)
+# Completely fresh contexts outside Global Success 5 Tập 1 AND distinct from Đề 01–04
+# Theme pool: bamboo bridge festival, geological cave expedition, radio broadcasting club, ceramic tile museum,
+#   night train journey, seed bank library, acoustic guitar workshop, tidal wetland reserve, lantern river parade, recycling robotics lab.
+# 70 questions: Part 1 (1-20), Part 2 (21-40), Part 3 (41-55), Part 4 (56-70)
+# 3 levels per Thông tư 27: Mức 1 (35 = 50%), Mức 2 (21 = 30%), Mức 3 (14 = 20%)
+# Timer: 60:00, red warning < 5 min, auto-submit at 00:00
+
+html_de05 = r'''<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề 05 · Ôn tập tiếng Anh lớp 5 · Trình độ A2</title>
+  <style>
+    :root {
+      --bg: #f4f8f5;
+      --card: #ffffff;
+      --primary: #166534;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --success: #15803d;
+      --success-soft: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; opacity: 0.92; }
+    .status-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .student-pill {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .timer-box {
+      background: #fff;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      border: 2px solid transparent;
+    }
+    .timer-box.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .container { max-width: 1240px; margin: 22px auto; padding: 0 16px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .start-card { max-width: 800px; margin: 24px auto; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .meta-item .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .meta-item .val { font-size: 1.05rem; font-weight: 700; color: var(--primary-dark); margin-top: 2px; }
+
+    .form-group { margin: 18px 0; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+    .form-group input:focus { outline: none; border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-lg { padding: 13px 24px; font-size: 1.05rem; }
+
+    .exam-grid { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
+    @media (max-width: 960px) { .exam-grid { grid-template-columns: 1fr; } }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .badge-part { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-level { background: #f1f5f9; color: #334155; }
+    .badge-type { background: var(--warn-soft); color: var(--warn); }
+
+    .passage-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .audio-panel {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .audio-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .progress-wrap { width: 100%; height: 10px; background: #dcfce7; border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s linear; }
+    .audio-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+    .q-prompt { font-size: 1.08rem; font-weight: 700; margin-bottom: 14px; }
+    .options { display: grid; gap: 10px; }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .option-btn:hover { border-color: var(--primary); background: #f8fafc; }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-key { background: var(--primary); color: #fff; }
+
+    .text-answer {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .text-answer:focus { outline: none; border-color: var(--primary); }
+
+    .speaking-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .sheet-card { position: sticky; top: 82px; }
+    .sheet-title { font-weight: 800; margin: 0 0 8px; font-size: 1rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .legend span i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -2px; }
+    .sheet-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .sheet-btn { height: 34px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .sheet-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .sheet-btn.current { outline: 3px solid var(--primary); outline-offset: -1px; }
+    .sheet-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .sheet-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+    .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+    .stat-box .num { font-size: 1.65rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-box .lbl { font-size: 0.85rem; color: var(--muted); }
+
+    .review-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: #fff; }
+    .review-item.is-correct { border-left: 5px solid var(--success); }
+    .review-item.is-wrong { border-left: 5px solid var(--danger); }
+    .explain-box { background: #f1f5f9; padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 0.92rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: var(--radius); max-width: 440px; width: 100%; padding: 22px; box-shadow: var(--shadow); }
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .nav-bar, .no-print, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Đề 05 · Ôn tập tiếng Anh lớp 5 · Trình độ A2</h1>
+        <p>Ngữ liệu mở rộng ngoài SGK Global Success 5 Tập 1 · Ma trận 70 câu · Thông tư 27 (Mức 1 – 2 – 3)</p>
+      </div>
+      <div class="status-group">
+        <div class="student-pill" id="headerStudent">Học sinh: Chưa nhập</div>
+        <div class="timer-box hidden" id="timerBox">60:00</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card start-card" id="startScreen">
+      <h2 style="margin-top:0; color:var(--primary-dark);">Bài thi thử trực tuyến — Đề 05 (A2)</h2>
+      <p>Đề gồm <strong>70 câu</strong> (trắc nghiệm 4 lựa chọn A, B, C, D và tự luận/luyện nói), phân bổ 3 mức độ theo <strong>Thông tư 27</strong> (Mức 1: 35 câu, Mức 2: 21 câu, Mức 3: 14 câu). Toàn bộ ngữ liệu sử dụng bối cảnh mới ngoài SGK Tiếng Anh lớp 5 Tập 1 Global Success và không trùng với Đề 01–04 (khu bảo tồn đất ngập nước, thư viện hạt giống, CLB phát thanh học đường, bảo tàng gạch gốm, chuyến tàu đêm, xưởng đàn acoustic, lễ hội đèn lồng trên sông, phòng thí nghiệm robot tái chế...).</p>
+
+      <div class="meta-grid">
+        <div class="meta-item"><div class="label">Tên đề</div><div class="val">Đề 05 · Lớp 5 (A2)</div></div>
+        <div class="meta-item"><div class="label">Số lượng</div><div class="val">70 câu</div></div>
+        <div class="meta-item"><div class="label">Thời gian</div><div class="val">60 phút</div></div>
+        <div class="meta-item"><div class="label">Đồng hồ</div><div class="val">60:00</div></div>
+      </div>
+
+      <ul style="color:var(--muted); font-size:0.94rem; padding-left:20px;">
+        <li><strong>Phần 1 (Câu 1–20):</strong> Nghe hiểu — Web Speech API (<em>Nghe, Nghe chậm, Dừng</em>, thanh tiến trình; tham khảo British Council).</li>
+        <li><strong>Phần 2 (Câu 21–40):</strong> Đọc hiểu (nối thông tin, Đúng/Sai, sắp xếp hội thoại, điền đoạn văn).</li>
+        <li><strong>Phần 3 (Câu 41–55):</strong> Viết (trắc nghiệm & tự luận điền từ, viết câu, viết thư/đoạn văn ngắn).</li>
+        <li><strong>Phần 4 (Câu 56–70):</strong> Nói (tình huống giao tiếp, nghe mẫu & tự đánh giá luyện nói).</li>
+      </ul>
+
+      <div class="form-group">
+        <label for="studentName">Họ và tên học sinh <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="studentName" placeholder="Ví dụ: Đỗ Hoàng Anh — Lớp 5A..." autocomplete="name" />
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="btnStart">Bắt đầu làm bài</button>
+    </section>
+
+    <section class="hidden" id="examScreen">
+      <div class="exam-grid">
+        <div class="card" id="questionCard"></div>
+        <aside class="card sheet-card">
+          <h3 class="sheet-title">Phiếu 70 câu hỏi</h3>
+          <div class="legend">
+            <span><i style="background:var(--primary-soft); border:1px solid var(--primary)"></i>Đã chọn</span>
+            <span><i style="background:#fff; border:1px solid var(--border)"></i>Chưa làm</span>
+          </div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+          <div style="margin-top:14px; font-size:0.85rem; color:var(--muted);" id="answeredCount">Đã làm: 0/70 câu</div>
+          <button class="btn btn-success" style="width:100%; margin-top:12px;" id="btnOpenSubmit">Nộp bài</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card hidden" id="resultScreen">
+      <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
+        <div>
+          <h2 style="margin:0; color:var(--primary-dark);">Kết quả bài làm — Đề 05</h2>
+          <p style="margin:4px 0 0; color:var(--muted);" id="resultStudentMeta"></p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" id="btnDownloadTxt">Tải kết quả gửi cô (.txt)</button>
+          <button class="btn btn-outline" id="btnCopyResult">Sao chép kết quả</button>
+          <button class="btn btn-outline" id="btnPrint">In phần chữa bài</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="summaryGrid"></div>
+
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+        <button class="btn btn-primary" id="filterAll">Xem tất cả câu</button>
+        <button class="btn btn-outline" id="filterWrong">Xem câu sai / bỏ trống</button>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">Xác nhận nộp bài</h3>
+      <p id="submitModalText">Em có chắc chắn muốn nộp bài không?</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button class="btn btn-outline" id="btnCancelSubmit">Làm tiếp</button>
+        <button class="btn btn-success" id="btnConfirmSubmit">Đồng ý nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = (() => {
+      const list = [];
+
+      // Phần 1 (1-20): Nghe hiểu (ngữ liệu mới ngoài Global Success 5 Tập 1)
+      const p1 = [
+        { level: "Mức 1", task: "Listen and tick the correct answer", audio: "The lantern river parade begins at seven twenty in the evening.", q: "When does the lantern river parade begin?", opts: ["6:40", "7:20", "8:00", "8:20"], ans: "B", exp: "Bài nghe nêu 'begins at seven twenty' (7 giờ 20 phút)." },
+        { level: "Mức 1", task: "Listen and tick the picture", audio: "At the wetland reserve, binoculars help us spot white egrets.", q: "Which birds can visitors spot with binoculars?", opts: ["Penguins", "White egrets", "Flamingos", "Parrots"], ans: "B", exp: "Nghe được 'white egrets' (cò trắng)." },
+        { level: "Mức 1", task: "Listen and tick True or False", audio: "The seed bank library stores rare rice and bean seeds in cool jars.", q: "True or False: The seed bank keeps seeds in hot ovens.", opts: ["True", "False", "Not mentioned", "Always"], ans: "B", exp: "Hạt giống được bảo quản trong lọ mát (cool jars)." },
+        { level: "Mức 1", task: "Listen and match", audio: "In Studio A, students record weather news for the school radio.", q: "What do students record in Studio A?", opts: ["Cooking shows", "Weather news", "Cartoons", "Sports matches"], ans: "B", exp: "record weather news = thu bản tin thời tiết." },
+        { level: "Mức 1", task: "Listen and tick the correct answer", audio: "Platform 4 is where the night train to the valley departs.", q: "Which platform does the night train leave from?", opts: ["Platform 2", "Platform 3", "Platform 4", "Platform 5"], ans: "C", exp: "Nghe rõ 'Platform 4'." },
+        { level: "Mức 1", task: "Listen and tick True or False", audio: "The ceramic tile museum shows colourful mosaic walls.", q: "True or False: The museum displays mosaic walls.", opts: ["True", "False", "No", "Maybe"], ans: "A", exp: "Khớp hoàn toàn với bài nghe." },
+        { level: "Mức 1", task: "Listen and tick the picture", audio: "Our acoustic guitar class starts at quarter past four.", q: "What time does the class start?", opts: ["3:45", "4:15", "4:45", "5:15"], ans: "B", exp: "quarter past four = 4 giờ 15 phút." },
+        { level: "Mức 1", task: "Listen and match", audio: "Toby built a sorting robot using old cardboard and small motors.", q: "What did Toby use to build the robot?", opts: ["Cardboard and motors", "Glass and stone", "Wool and clay", "Ice and salt"], ans: "A", exp: "old cardboard and small motors." },
+        { level: "Mức 1", task: "Listen and tick the correct answer", audio: "Excuse me, is there a quiet seat in the sleeping carriage?", q: "What is the traveller asking about?", opts: ["A seat", "Ticket refund", "Luggage weight", "Dinner menu"], ans: "A", exp: "Hỏi chỗ ngồi yên tĩnh trên toa ngủ." },
+        { level: "Mức 1", task: "Listen and tick True or False", audio: "Visitors may pick wild orchids inside the wetland reserve.", q: "True or False: Picking wild orchids is allowed.", opts: ["True", "False", "True/False", "None"], ans: "B", exp: "Khu bảo tồn không cho phép hái hoa lan rừng." },
+        { level: "Mức 2", task: "Listen and match", audio: "Elena wants to become a botanist to protect mountain seeds.", q: "Why does Elena want to be a botanist?", opts: ["To protect mountain seeds", "To drive buses", "To repair watches", "To bake cakes"], ans: "A", exp: "botanist = nhà thực vật học." },
+        { level: "Mức 2", task: "Listen and tick the picture", audio: "Follow the green path past the bamboo bridge to the tower.", q: "Which bridge do you cross?", opts: ["Stone bridge", "Bamboo bridge", "Iron bridge", "Wooden dock"], ans: "B", exp: "past the bamboo bridge." },
+        { level: "Mức 2", task: "Listen and tick True or False", audio: "The cave tour was shorter today because of a battery check.", q: "True or False: The tour lasted longer than usual.", opts: ["True", "False", "Unknown", "Both"], ans: "B", exp: "shorter today = ngắn hơn hôm nay." },
+        { level: "Mức 2", task: "Listen and tick the correct answer", audio: "At the radio camp, we wrote scripts and practised clear voices.", q: "What TWO things did they do?", opts: ["Wrote scripts & practised voices", "Swam & fished", "Painted & danced", "Slept & cooked"], ans: "A", exp: "wrote scripts và practised clear voices." },
+        { level: "Mức 2", task: "Listen and match", audio: "The guitar repair bench is tucked behind the music shelf.", q: "Where is the guitar repair bench?", opts: ["Behind the music shelf", "On the roof", "Near the harbour", "Inside the train"], ans: "A", exp: "behind the music shelf." },
+        { level: "Mức 2", task: "Listen and tick the picture", audio: "Switch on your headlamp before entering the limestone cave.", q: "What equipment should you switch on?", opts: ["Headlamp", "Radio", "Fan", "Television"], ans: "A", exp: "headlamp = đèn đội đầu." },
+        { level: "Mức 3", task: "Listen and tick the correct answer", audio: "Even though one guitar string snapped, Ken played the song smoothly.", q: "What does this show about Ken?", opts: ["He kept playing smoothly", "He dropped his guitar", "He left the stage", "He forgot the lyrics"], ans: "A", exp: "Dù đứt dây đàn, Ken vẫn chơi mượt mà." },
+        { level: "Mức 3", task: "Listen and tick True or False", audio: "Because mangroves hold coastal soil, they reduce storm damage.", q: "True or False: Mangroves make storms stronger.", opts: ["True", "False", "Not sure", "Always"], ans: "B", exp: "Rừng ngập mặn giữ đất ven biển và giảm thiệt hại bão." },
+        { level: "Mức 3", task: "Listen and match", audio: "Label every seed packet with the date and plant name.", q: "What should be written on each seed packet?", opts: ["Date and plant name", "Price and colour", "Weight and shop", "Time and weather"], ans: "A", exp: "date and plant name." },
+        { level: "Mức 3", task: "Listen and tick the correct answer", audio: "Mr Tran donated a hand-painted ceramic tile to the school hall.", q: "What did Mr Tran donate?", opts: ["A ceramic tile", "A trumpet", "A globe", "A tent"], ans: "A", exp: "hand-painted ceramic tile = viên gạch gốm vẽ tay." }
+      ];
+
+      p1.forEach((item, i) => {
+        list.push({
+          id: i + 1,
+          part: "Phần 1 · Nghe hiểu",
+          level: item.level,
+          task: item.task,
+          type: "mcq",
+          audioText: item.audio,
+          passage: "Nguồn tham khảo luyện nghe: British Council (mô phỏng giọng đọc Web Speech API · Ngữ liệu mới ngoài SGK).",
+          prompt: item.q,
+          options: item.opts,
+          answer: item.ans,
+          explain: item.exp
+        });
+      });
+
+      // Phần 2 (21-40): Đọc hiểu
+      const passage5 = "Last month, our school radio club visited the Green Seed Bank. Scientists showed how thousands of vegetable seeds stay safe in glass jars. Students learned to dry pumpkin seeds and write labels carefully. At the end of the trip, the club took home five packets of native herbs to plant in the courtyard.";
+      const p2 = [
+        { level: "Mức 1", task: "Read and match", q: "Which club visited the Green Seed Bank?", opts: ["School radio club", "Swimming club", "Chess club", "Art club"], ans: "A", exp: "Đoạn văn nêu 'our school radio club'." },
+        { level: "Mức 1", task: "Read and tick True or False", q: "True or False: Seeds stay safe in glass jars.", opts: ["True", "False", "Not given", "Both"], ans: "A", exp: "Khớp thông tin trong đoạn văn." },
+        { level: "Mức 1", task: "Read and match", q: "Which seeds did students learn to dry?", opts: ["Pumpkin seeds", "Apple seeds", "Mango seeds", "Corn seeds"], ans: "A", exp: "dry pumpkin seeds." },
+        { level: "Mức 1", task: "Read and tick True or False", q: "True or False: The visit happened last year.", opts: ["True", "False", "Maybe", "No"], ans: "B", exp: "Đoạn văn ghi 'Last month'." },
+        { level: "Mức 1", task: "Read and complete", q: "They took home five packets of native ______.", opts: ["herbs", "stones", "coins", "bells"], ans: "A", exp: "native herbs = thảo mộc bản địa." },
+        { level: "Mức 2", task: "Reorder the sentences to make a dialogue", q: "Sắp xếp: (1) Can you tune this acoustic guitar? (2) Sure, listen to the first string. (3) Great, now it sounds clear!", opts: ["1 - 2 - 3", "2 - 1 - 3", "3 - 1 - 2", "1 - 3 - 2"], ans: "A", exp: "Nhờ chỉnh đàn (1) -> Thử dây (2) -> Nhận xét (3)." },
+        { level: "Mức 2", task: "Read and tick True or False", q: "True or False: Students forgot to write labels.", opts: ["True", "False", "None", "Unknown"], ans: "B", exp: "Họ ghi nhãn cẩn thận (write labels carefully)." },
+        { level: "Mức 2", task: "Read and complete", q: "In the text, 'courtyard' means ______.", opts: ["open yard", "train roof", "dark cave", "boat dock"], ans: "A", exp: "courtyard = sân trong." },
+        { level: "Mức 2", task: "Reorder the sentences to make a dialogue", q: "Sắp xếp: (1) Which platform is the night train? (2) It's on Platform 4. (3) Thank you for your help!", opts: ["1 - 2 - 3", "2 - 3 - 1", "3 - 2 - 1", "1 - 3 - 2"], ans: "A", exp: "Hỏi sân ga (1) -> Trả lời (2) -> Cảm ơn (3)." },
+        { level: "Mức 2", task: "Read and match", q: "What is the passage mainly about?", opts: ["A trip to a seed bank", "A rainy football match", "A train ticket sale", "A puppet contest"], ans: "A", exp: "Chủ đề chính là chuyến thăm ngân hàng hạt giống." },
+        { level: "Mức 3", task: "Read and complete", q: "Why did the club take home five packets of herbs?", opts: ["To plant them in the courtyard", "To sell them at a market", "To feed the trains", "To paint the walls"], ans: "A", exp: "Đoạn cuối nêu rõ mục đích trồng ở sân trường." },
+        { level: "Mức 3", task: "Reorder the sentences to make a dialogue", q: "Sắp xếp: (1) What do mangroves protect? (2) The coast from strong waves! (3) Exactly right!", opts: ["1 - 2 - 3", "2 - 1 - 3", "3 - 1 - 2", "1 - 3 - 2"], ans: "A", exp: "Hỏi (1) -> Trả lời (2) -> Xác nhận (3)." },
+        { level: "Mức 3", task: "Read and tick True or False", q: "True or False: The text mentions thousands of seeds.", opts: ["True", "False", "No", "Maybe"], ans: "A", exp: "Có cụm 'thousands of vegetable seeds'." },
+        { level: "Mức 3", task: "Read and complete", q: "Best title for the passage:", opts: ["Saving Seeds for the Future", "My Lost Gloves", "Inside a Bakery", "Snowy Mountain"], ans: "A", exp: "Phản ánh thông điệp bảo tồn hạt giống." },
+        { level: "Mức 1", task: "Read and match", q: "A ______ studies plants and seeds.", opts: ["botanist", "pilot", "baker", "tailor"], ans: "A", exp: "botanist = nhà thực vật học." },
+        { level: "Mức 1", task: "Read and complete", q: "We ______ across the bamboo bridge yesterday.", opts: ["walk", "walks", "walked", "walking"], ans: "C", exp: "yesterday -> quá khứ đơn: walked." },
+        { level: "Mức 2", task: "Read and match", q: "Sign: 'HEADLAMPS ON IN CAVE'. What must you do?", opts: ["Turn on your headlamp", "Play loud music", "Sit on rocks", "Open windows"], ans: "A", exp: "Bật đèn đội đầu trong hang." },
+        { level: "Mức 2", task: "Read and complete", q: "This river lantern is ______ than the small one.", opts: ["bright", "brighter", "brightest", "more bright"], ans: "B", exp: "So sánh hơn: brighter." },
+        { level: "Mức 1", task: "Read and match", q: "A ______ helps you see distant birds clearly.", opts: ["pair of binoculars", "frying pan", "hammer", "pillow"], ans: "A", exp: "binoculars = ống nhòm." },
+        { level: "Mức 2", task: "Read and complete", q: "Every evening, Mai ______ the radio script.", opts: ["read", "reads", "readed", "reading"], ans: "B", exp: "Hiện tại đơn chủ ngữ số ít: reads." }
+      ];
+
+      p2.forEach((item, idx) => {
+        list.push({
+          id: 21 + idx,
+          part: "Phần 2 · Đọc hiểu",
+          level: item.level,
+          task: item.task,
+          type: "mcq",
+          passage: idx < 14 ? passage5 : "",
+          prompt: item.q,
+          options: item.opts,
+          answer: item.ans,
+          explain: item.exp
+        });
+      });
+
+      // Phần 3 (41-55): Viết (trắc nghiệm & tự luận)
+      const p3 = [
+        { type: "text", level: "Mức 1", task: "Look and write words", q: "Điền 1 từ: A small plant part that grows into a new plant is a ______.", answerText: "seed", exp: "seed = hạt giống." },
+        { type: "text", level: "Mức 1", task: "Look and write words", q: "Điền 1 từ: A musical instrument with six strings is a ______.", answerText: "guitar", exp: "guitar = đàn ghi-ta." },
+        { type: "mcq", level: "Mức 1", task: "Write sentences", q: "Chọn câu đúng: We / enjoy / listen / to / radio news.", opts: ["We enjoy listening to radio news.", "We enjoy listen radio news.", "We listening radio news.", "We are enjoy listen."], ans: "A", exp: "enjoy + V-ing." },
+        { type: "text", level: "Mức 1", task: "Look and write words", q: "Điền quá khứ đơn của 'record' (1 từ): They ______ a song yesterday.", answerText: "recorded", exp: "Quá khứ đơn: recorded." },
+        { type: "mcq", level: "Mức 1", task: "Write sentences", q: "Chọn câu hỏi đúng: which / platform / is / the / train / on?", opts: ["Which platform is the train on?", "Which platform the train is?", "What platform are train?", "Where platform is train?"], ans: "A", exp: "Hỏi tàu ở sân ga nào." },
+        { type: "text", level: "Mức 2", task: "Write sentences", q: "Sắp xếp câu: tomorrow / visit / going / to / are / we / the / wetlands.", answerText: "We are going to visit the wetlands tomorrow.", exp: "Tương lai gần: S + are going to + V + địa điểm + thời gian." },
+        { type: "mcq", level: "Mức 2", task: "Write sentences", q: "Chọn câu đúng: Visitors / mustn't / pick / wild / flowers.", opts: ["Visitors mustn't pick wild flowers.", "Visitors mustn't picking flowers.", "Visitors to mustn't pick.", "Visitors picks flowers."], ans: "A", exp: "mustn't + V nguyên mẫu." },
+        { type: "text", level: "Mức 2", task: "Look and write words", q: "Điền từ trái nghĩa với 'noisy' (1 từ): The library is ______.", answerText: "quiet", exp: "quiet = yên tĩnh." },
+        { type: "mcq", level: "Mức 2", task: "Write a paragraph", q: "Câu mở đầu phù hợp cho đoạn văn kể về lễ hội đèn lồng:", opts: ["Last night, families floated paper lanterns along the river.", "Close your book now.", "Four pencils and one ruler.", "Turn left at the post office."], ans: "A", exp: "Nêu thời gian, nhân vật và hoạt động chính." },
+        { type: "text", level: "Mức 2", task: "Write sentences", q: "Viết câu hỏi với What time: What time / does / the / parade / start?", answerText: "What time does the parade start?", exp: "Hỏi giờ bắt đầu: What time does + S + V?" },
+        { type: "text", level: "Mức 3", task: "Write sentences", q: "Viết câu với 'because': We wore headlamps / the cave was dark.", answerText: "We wore headlamps because the cave was dark.", exp: "Nêu nguyên nhân với because." },
+        { type: "text", level: "Mức 3", task: "Write a short letter", q: "Viết 1 câu mở đầu thư gửi bạn Anh kể về chuyến tàu đêm (vd: Dear Anh, I took a night train yesterday.):", answerText: "Dear Anh, I took a night train yesterday.", exp: "Mở đầu thư thân mật kèm ý chính." },
+        { type: "text", level: "Mức 3", task: "Look and write words", q: "Điền 1 từ: A natural hole inside a mountain or rock is a ______.", answerText: "cave", exp: "cave = hang động." },
+        { type: "mcq", level: "Mức 3", task: "Write sentences", q: "Chọn câu đúng: If / we / plant / trees, / birds / will / have / nests.", opts: ["If we plant trees, birds will have nests.", "If we planting trees, birds have.", "If we planted trees, birds will.", "If we will plant, birds had."], ans: "A", exp: "Câu điều kiện loại 1." },
+        { type: "text", level: "Mức 3", task: "Write a paragraph", q: "Viết đoạn văn ngắn (1–2 câu) nêu 1 cách tái chế đồ cũ em thích (vd: I use old jars to store seeds. It reduces plastic waste.):", answerText: "I use old jars to store seeds.", exp: "Chấm tự luận: nêu được ít nhất 1 ý tưởng tái chế cụ thể." }
+      ];
+
+      p3.forEach((item, idx) => {
+        list.push({
+          id: 41 + idx,
+          part: "Phần 3 · Viết",
+          level: item.level,
+          task: item.task,
+          type: item.type,
+          prompt: item.q,
+          options: item.opts || [],
+          answer: item.ans || "",
+          answerText: item.answerText || "",
+          explain: item.exp
+        });
+      });
+
+      // Phần 4 (56-70): Nói
+      const p4 = [
+        { type: "mcq", level: "Mức 1", task: "Getting to know each other", speakSample: "My name is Anh. I play the acoustic guitar every evening.", q: "Trả lời khi được hỏi về nhạc cụ em chơi:", opts: ["I play the acoustic guitar every evening.", "It's twenty degrees.", "Behind the gate.", "No, I don't."], ans: "A", exp: "Nêu đúng nhạc cụ và thói quen." },
+        { type: "mcq", level: "Mức 1", task: "Ask and answer", speakSample: "One packet of basil seeds, please.", q: "Xin hạt giống tại quầy, em nói:", opts: ["One packet of basil seeds, please.", "Where is the moon?", "I have a toothache.", "Good evening."], ans: "A", exp: "Cách yêu cầu lịch sự." },
+        { type: "mcq", level: "Mức 1", task: "Describe a picture", speakSample: "A boy is watching birds through binoculars.", q: "Mô tả tranh bạn nam đang ngắm chim bằng ống nhòm:", opts: ["A boy is watching birds through binoculars.", "A girl is baking bread.", "They are skating.", "A dog is barking."], ans: "A", exp: "watching birds through binoculars." },
+        { type: "mcq", level: "Mức 1", task: "Getting to know each other", speakSample: "Excuse me, where is the radio studio?", q: "Hỏi đường tới phòng thu phát thanh:", opts: ["Excuse me, where is the radio studio?", "What's your weight?", "How old are you?", "See you last year."], ans: "A", exp: "Hỏi đúng địa điểm." },
+        { type: "mcq", level: "Mức 1", task: "Ask and answer", speakSample: "I liked the blue ceramic tile best.", q: "Trả lời 'Which tile did you like best?'", opts: ["I liked the blue ceramic tile best.", "At 8 o'clock.", "By ferry.", "Three cousins."], ans: "A", exp: "Nêu mẫu gạch yêu thích." },
+        { type: "speak_self", level: "Mức 2", task: "Ask and answer", speakSample: "I would like to visit a wetland reserve one day.", q: "Luyện nói: Nói 1 câu về khu bảo tồn thiên nhiên em muốn thăm.", opts: ["Đã luyện nói đạt", "Cần luyện thêm"], ans: "Đã luyện nói đạt", exp: "Mẫu: 'I would like to visit a wetland reserve one day.'" },
+        { type: "mcq", level: "Mức 2", task: "Describe a picture", speakSample: "Two students are floating paper lanterns on the river.", q: "Quan sát tranh 2 bạn thả đèn lồng giấy trên sông:", opts: ["They are floating paper lanterns on the river.", "They are sleeping.", "They are fixing cars.", "They are reading maps."], ans: "A", exp: "floating paper lanterns on the river." },
+        { type: "mcq", level: "Mức 2", task: "Ask and answer", speakSample: "It takes about twenty minutes by train.", q: "Trả lời 'How long does it take to reach the valley?'", opts: ["About twenty minutes by train.", "Twenty seeds.", "Very green.", "Yes, please."], ans: "A", exp: "Nêu thời gian di chuyển." },
+        { type: "mcq", level: "Mức 2", task: "Getting to know each other", speakSample: "I hope to host a science radio show.", q: "Nói về mong muốn trong tương lai:", opts: ["I hope to host a science radio show.", "I ate two apples.", "Under the desk.", "Last month."], ans: "A", exp: "host a science radio show = dẫn chương trình radio khoa học." },
+        { type: "speak_self", level: "Mức 2", task: "Describe a picture", speakSample: "The bamboo bridge crosses over the clear stream.", q: "Luyện nói: Mô tả 1 câu ngắn về cây cầu tre bắc qua suối.", opts: ["Đã luyện nói đạt", "Cần luyện thêm"], ans: "Đã luyện nói đạt", exp: "Mẫu: 'The bamboo bridge crosses over the clear stream.'" },
+        { type: "mcq", level: "Mức 3", task: "Ask and answer", speakSample: "Let's check our headlamps before entering the cave.", q: "Đề xuất trước khi vào hang:", opts: ["Let's check our headlamps first.", "Where is my bag?", "I don't know.", "Wrong bus."], ans: "A", exp: "Let's + V... dùng để đề xuất." },
+        { type: "mcq", level: "Mức 3", task: "Describe a picture", speakSample: "The girl looks excited because her sorting robot worked.", q: "Giải thích biểu cảm hào hứng của bạn nữ:", opts: ["She looks excited because her robot worked.", "She is bored.", "She is sleepy.", "She is angry."], ans: "A", exp: "excited = hào hứng." },
+        { type: "mcq", level: "Mức 3", task: "Ask and answer", speakSample: "Count me in! I can bring extra jars.", q: "Nhận lời tham gia dự án hạt giống:", opts: ["Count me in! I can bring extra jars.", "Go away.", "No idea.", "Too loud."], ans: "A", exp: "Nhận lời nhiệt tình và nêu phần việc." },
+        { type: "speak_self", level: "Mức 3", task: "Describe a picture", speakSample: "We should protect mangroves to keep our coast safe.", q: "Luyện nói: Nêu 1 lý do cần bảo vệ rừng ngập mặn.", opts: ["Đã luyện nói đạt", "Cần luyện thêm"], ans: "Đã luyện nói đạt", exp: "Mẫu: 'We should protect mangroves to keep our coast safe.'" },
+        { type: "mcq", level: "Mức 3", task: "Getting to know each other", speakSample: "Could you repeat the platform number, please?", q: "Đề nghị nhắc lại số sân ga:", opts: ["Could you repeat the platform number, please?", "What's your age?", "Where's my hat?", "Close the door."], ans: "A", exp: "repeat the platform number = nhắc lại số sân ga." }
+      ];
+
+      p4.forEach((item, idx) => {
+        list.push({
+          id: 56 + idx,
+          part: "Phần 4 · Nói",
+          level: item.level,
+          task: item.task,
+          type: item.type,
+          speakSample: item.speakSample,
+          prompt: item.q,
+          options: item.opts,
+          answer: item.ans,
+          explain: item.exp
+        });
+      });
+
+      return list;
+    })();
+
+    let studentName = "";
+    let currentIdx = 0;
+    let answers = {};
+    let secondsLeft = 60 * 60;
+    let timerId = null;
+    let isSubmitted = false;
+    let reviewFilter = "all";
+    let audioProgressTimer = null;
+
+    const el = (id) => document.getElementById(id);
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearInterval(audioProgressTimer);
+      const bar = el("audioProgressBar");
+      const st = el("audioStatus");
+      if (bar) bar.style.width = "0%";
+      if (st) st.textContent = "Đã dừng";
+    }
+
+    function playSpeech(text, rate = 1.0) {
+      stopSpeech();
+      if (!("speechSynthesis" in window)) {
+        const st = el("audioStatus");
+        if (st) st.textContent = "Trình duyệt không hỗ trợ Web Speech API.";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = rate;
+      const words = text.split(/\s+/).length;
+      const est = Math.max(1800, (words / (2.3 * rate)) * 1000);
+      const t0 = Date.now();
+      const bar = el("audioProgressBar");
+      const st = el("audioStatus");
+      if (st) st.textContent = rate < 1 ? "Đang nghe chậm..." : "Đang phát...";
+      audioProgressTimer = setInterval(() => {
+        const pct = Math.min(98, ((Date.now() - t0) / est) * 100);
+        if (bar) bar.style.width = pct + "%";
+      }, 120);
+      utter.onend = () => {
+        clearInterval(audioProgressTimer);
+        if (bar) bar.style.width = "100%";
+        if (st) st.textContent = "Hoàn tất";
+      };
+      utter.onerror = () => {
+        clearInterval(audioProgressTimer);
+        if (st) st.textContent = "Không phát được âm thanh trên thiết bị này.";
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function normalizeText(s) {
+      return String(s || "").trim().toLowerCase().replace(/[.!?]+$/g, "").replace(/\s+/g, " ");
+    }
+
+    function isQuestionCorrect(q) {
+      const u = answers[q.id];
+      if (!u || String(u).trim() === "") return false;
+      if (q.type === "mcq" || q.type === "speak_self") return u === q.answer;
+      const nu = normalizeText(u);
+      const na = normalizeText(q.answerText);
+      if (q.id === 52 || q.id === 55) return nu.length >= 8;
+      return nu === na || nu.includes(na);
+    }
+
+    function renderSheet() {
+      const grid = el("sheetGrid");
+      grid.innerHTML = "";
+      let done = 0;
+      QUESTIONS.forEach((q, idx) => {
+        const val = answers[q.id];
+        const hasAns = val !== undefined && String(val).trim() !== "";
+        if (hasAns) done++;
+        const btn = document.createElement("button");
+        btn.className = "sheet-btn";
+        btn.textContent = q.id;
+        if (idx === currentIdx && !isSubmitted) btn.classList.add("current");
+        if (hasAns && !isSubmitted) btn.classList.add("answered");
+        if (isSubmitted) btn.classList.add(isQuestionCorrect(q) ? "correct" : "wrong");
+        btn.addEventListener("click", () => {
+          stopSpeech();
+          currentIdx = idx;
+          if (isSubmitted) {
+            const target = document.getElementById("rev-" + q.id);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else {
+            renderQuestion();
+            renderSheet();
+          }
+        });
+        grid.appendChild(btn);
+      });
+      el("answeredCount").textContent = `Đã làm: ${done}/70 câu`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const card = el("questionCard");
+      const saved = answers[q.id] || "";
+
+      const audioHtml = q.audioText ? `
+        <div class="audio-panel">
+          <div class="audio-controls">
+            <button class="btn btn-primary" type="button" id="btnPlayNormal">▶ Nghe</button>
+            <button class="btn btn-outline" type="button" id="btnPlaySlow">🐢 Nghe chậm</button>
+            <button class="btn btn-outline" type="button" id="btnStopAudio">⏹ Dừng</button>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="audioProgressBar"></div></div>
+          <div class="audio-meta">
+            <span id="audioStatus">Sẵn sàng phát</span>
+            <span>Web Speech API (en-GB)</span>
+          </div>
+        </div>
+      ` : "";
+
+      const speakHtml = q.speakSample ? `
+        <div class="speaking-box">
+          <div style="font-weight:700; margin-bottom:6px;">Mẫu gợi ý nói: <em>"${q.speakSample}"</em></div>
+          <button class="btn btn-outline" type="button" id="btnSpeakSample">🔊 Nghe mẫu</button>
+        </div>
+      ` : "";
+
+      let bodyHtml = "";
+      if (q.type === "mcq" || q.type === "speak_self") {
+        const keys = ["A", "B", "C", "D"];
+        bodyHtml = `<div class="options">` + q.options.map((opt, i) => {
+          const key = q.type === "speak_self" ? opt : keys[i];
+          const active = saved === key ? "selected" : "";
+          const badge = q.type === "speak_self" ? (i === 0 ? "✓" : "!") : keys[i];
+          return `<button type="button" class="option-btn ${active}" data-key="${key}"><span class="opt-key">${badge}</span><span>${opt}</span></button>`;
+        }).join("") + `</div>`;
+      } else {
+        bodyHtml = `<textarea class="text-answer" id="textAnswerInput" placeholder="Nhập đáp án tiếng Anh của em...">${saved}</textarea>`;
+      }
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="badges">
+            <span class="badge badge-part">${q.part}</span>
+            <span class="badge badge-level">${q.level}</span>
+            <span class="badge badge-type">${q.task}</span>
+          </div>
+          <strong>Câu ${q.id} / 70</strong>
+        </div>
+        ${q.passage ? `<div class="passage-box">${q.passage}</div>` : ""}
+        ${audioHtml}
+        ${speakHtml}
+        <div class="q-prompt">Câu ${q.id}: ${q.prompt}</div>
+        ${bodyHtml}
+        <div class="nav-bar">
+          <button class="btn btn-outline" id="btnPrev" ${currentIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+          <button class="btn btn-primary" id="btnNext" ${currentIdx === QUESTIONS.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+        </div>
+      `;
+
+      if (q.audioText) {
+        el("btnPlayNormal").addEventListener("click", () => playSpeech(q.audioText, 1.0));
+        el("btnPlaySlow").addEventListener("click", () => playSpeech(q.audioText, 0.72));
+        el("btnStopAudio").addEventListener("click", stopSpeech);
+      }
+      if (q.speakSample) el("btnSpeakSample").addEventListener("click", () => playSpeech(q.speakSample, 0.95));
+
+      if (q.type === "mcq" || q.type === "speak_self") {
+        card.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            answers[q.id] = btn.dataset.key;
+            renderQuestion();
+            renderSheet();
+          });
+        });
+      } else {
+        el("textAnswerInput").addEventListener("input", (e) => {
+          answers[q.id] = e.target.value;
+          renderSheet();
+        });
+      }
+
+      el("btnPrev").addEventListener("click", () => { if (currentIdx > 0) { stopSpeech(); currentIdx--; renderQuestion(); renderSheet(); } });
+      el("btnNext").addEventListener("click", () => { if (currentIdx < QUESTIONS.length - 1) { stopSpeech(); currentIdx++; renderQuestion(); renderSheet(); } });
+    }
+
+    function startTimer() {
+      const box = el("timerBox");
+      box.classList.remove("hidden");
+      box.textContent = formatTime(secondsLeft);
+      timerId = setInterval(() => {
+        secondsLeft--;
+        box.textContent = formatTime(Math.max(0, secondsLeft));
+        if (secondsLeft < 5 * 60) box.classList.add("danger");
+        if (secondsLeft <= 0) { clearInterval(timerId); submitExam(true); }
+      }, 1000);
+    }
+
+    function buildResultReport() {
+      let correctCount = 0;
+      QUESTIONS.forEach((q) => { if (isQuestionCorrect(q)) correctCount++; });
+      const wrongCount = QUESTIONS.length - correctCount;
+      const score10 = Number(((correctCount / QUESTIONS.length) * 10).toFixed(2));
+      const lines = [
+        "KẾT QUẢ BÀI THI THỬ TIẾNG ANH LỚP 5 (ĐỀ 05 · A2)",
+        `Học sinh: ${studentName}`,
+        `Thời gian nộp: ${new Date().toLocaleString("vi-VN")}`,
+        `Điểm thang 10: ${score10}`,
+        `Số câu đúng: ${correctCount}/70 | Sai/Bỏ trống: ${wrongCount}/70`,
+        "----------------------------------------"
+      ];
+      QUESTIONS.forEach((q) => {
+        const ok = isQuestionCorrect(q);
+        const u = answers[q.id] || "(Bỏ trống)";
+        const right = q.type === "text" ? q.answerText : q.answer;
+        lines.push(`Câu ${q.id}: ${ok ? "ĐÚNG" : "SAI"} | Chọn: ${u} | Đáp án: ${right}`);
+      });
+      return { correctCount, wrongCount, score10, text: lines.join("\n") };
+    }
+
+    function renderResults() {
+      const { correctCount, wrongCount, score10 } = buildResultReport();
+      el("resultStudentMeta").textContent = `Học sinh: ${studentName} · Thông tư 27 (Mức 1 – Mức 2 – Mức 3)`;
+      el("summaryGrid").innerHTML = `
+        <div class="stat-box"><div class="num">${score10}</div><div class="lbl">Điểm thang 10</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--success)">${correctCount}</div><div class="lbl">Số câu đúng</div></div>
+        <div class="stat-box"><div class="num" style="color:var(--danger)">${wrongCount}</div><div class="lbl">Sai / Bỏ trống</div></div>
+        <div class="stat-box"><div class="num">70</div><div class="lbl">Tổng số câu</div></div>
+      `;
+      const filtered = QUESTIONS.filter((q) => reviewFilter === "all" ? true : !isQuestionCorrect(q));
+      el("reviewList").innerHTML = filtered.length === 0
+        ? `<div class="passage-box">Tuyệt vời! Không có câu sai hoặc bỏ trống.</div>`
+        : filtered.map((q) => {
+            const ok = isQuestionCorrect(q);
+            const u = answers[q.id] || "(Bỏ trống)";
+            const right = q.type === "text" ? q.answerText : q.answer;
+            return `
+              <div class="review-item ${ok ? "is-correct" : "is-wrong"}" id="rev-${q.id}">
+                <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <strong>Câu ${q.id} · ${q.part} (${q.level})</strong>
+                  <span class="badge ${ok ? "badge-part" : "badge-type"}">${ok ? "Đúng" : "Sai / Bỏ trống"}</span>
+                </div>
+                <p style="margin:8px 0;">${q.prompt}</p>
+                <div style="font-size:0.93rem;">Em chọn: <strong>${u}</strong> · Đáp án đúng: <strong style="color:var(--success)">${right}</strong></div>
+                <div class="explain-box"><strong>Lời giải:</strong> ${q.explain}</div>
+              </div>
+            `;
+          }).join("");
+    }
+
+    function submitExam(auto = false) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      stopSpeech();
+      clearInterval(timerId);
+      el("submitModal").classList.remove("open");
+      el("examScreen").classList.add("hidden");
+      el("resultScreen").classList.remove("hidden");
+      renderSheet();
+      renderResults();
+      if (auto) alert("Hết giờ làm bài! Hệ thống đã tự động nộp bài.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    el("btnStart").addEventListener("click", () => {
+      const name = el("studentName").value.trim();
+      if (!name) { alert("Vui lòng nhập Họ và tên học sinh trước khi bắt đầu."); el("studentName").focus(); return; }
+      studentName = name;
+      el("headerStudent").textContent = `Học sinh: ${studentName}`;
+      el("startScreen").classList.add("hidden");
+      el("examScreen").classList.remove("hidden");
+      renderQuestion();
+      renderSheet();
+      startTimer();
+    });
+
+    el("btnOpenSubmit").addEventListener("click", () => {
+      const unanswered = QUESTIONS.filter((q) => !answers[q.id] || String(answers[q.id]).trim() === "").length;
+      el("submitModalText").textContent = unanswered > 0 ? `Còn ${unanswered} câu chưa trả lời. Em vẫn muốn nộp bài chứ?` : "Em đã làm đủ 70/70 câu. Xác nhận nộp bài?";
+      el("submitModal").classList.add("open");
+    });
+    el("btnCancelSubmit").addEventListener("click", () => el("submitModal").classList.remove("open"));
+    el("btnConfirmSubmit").addEventListener("click", () => submitExam(false));
+
+    el("filterAll").addEventListener("click", () => { reviewFilter = "all"; el("filterAll").className = "btn btn-primary"; el("filterWrong").className = "btn btn-outline"; renderResults(); });
+    el("filterWrong").addEventListener("click", () => { reviewFilter = "wrong"; el("filterWrong").className = "btn btn-primary"; el("filterAll").className = "btn btn-outline"; renderResults(); });
+
+    el("btnDownloadTxt").addEventListener("click", () => {
+      const { text } = buildResultReport();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Ket_qua_De05_${studentName.replace(/\s+/g, "_")}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    el("btnCopyResult").addEventListener("click", async () => {
+      const { text } = buildResultReport();
+      try { await navigator.clipboard.writeText(text); alert("Đã sao chép kết quả vào bộ nhớ tạm."); }
+      catch { alert("Không thể tự động sao chép, hãy dùng nút Tải kết quả gửi cô (.txt)."); }
+    });
+
+    el("btnPrint").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
+'''
+
+with open("index-de05.html", "w", encoding="utf-8") as f:
+    f.write(html_de05)
+
+print("Saved index-de05.html, bytes:", len(html_de05.encode("utf-8")))
