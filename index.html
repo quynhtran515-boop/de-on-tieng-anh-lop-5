@@ -5,195 +5,167 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kho Đề Thi Thử Tiếng Anh Lớp 5 (A2) · de1 – de100</title>
   <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --primary: #1e3a8a;
-      --primary-2: #2563eb;
-      --primary-soft: #dbeafe;
-      --success: #15803d;
-      --success-soft: #dcfce7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --radius: 14px;
-      --shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
-    }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, var(--primary) 55%, var(--primary-2) 100%);
-      color: #fff;
-      padding: 28px 20px;
-    }
-    .hero-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero h1 { margin: 0; font-size: 1.5rem; font-weight: 800; }
-    .hero p { margin: 6px 0 0; opacity: 0.92; font-size: 0.95rem; max-width: 720px; }
-
-    .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 12px;
-      padding: 10px 14px;
-      min-width: 110px;
-      text-align: center;
-    }
-    .stat-pill .n { font-size: 1.25rem; font-weight: 800; display: block; }
-    .stat-pill .l { font-size: 0.78rem; opacity: 0.9; }
-
-    .container { max-width: 1240px; margin: 20px auto; padding: 0 16px 56px; }
-
-    .toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr auto;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 900px) { .toolbar { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .toolbar { grid-template-columns: 1fr; } }
-
-    .input, .select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-    .input:focus, .select:focus { outline: none; border-color: var(--primary-2); }
-
-    .group-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
-
-    .exam-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-    }
-    .exam-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--primary-2); }
-    .exam-card.done { border-color: var(--success); background: #f8fef9; }
-
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .exam-num { font-weight: 800; font-size: 1.05rem; color: var(--primary); }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--muted);
-    }
-    .badge.ready { background: var(--primary-soft); color: var(--primary); }
-    .badge.done { background: var(--success-soft); color: var(--success); }
-
-    .exam-sub { font-size: 0.82rem; color: var(--muted); }
-    .card-actions { display: flex; gap: 6px; }
-    .btn {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-      text-decoration: none;
-      text-align: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-primary { background: var(--primary-2); color: #fff; }
-    .btn-primary:hover { background: var(--primary); }
-    .btn-ghost { background: #fff; border-color: var(--border); color: var(--text); }
-    .btn-ghost:hover { background: #f1f5f9; }
-
-    .settings-panel {
-      margin-top: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-    }
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-    code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 0.86rem; }
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f4f7fb; color: #0f172a; }
+    .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb); color: #fff; padding: 24px 16px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .hero-flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .stats { display: flex; gap: 10px; }
+    .stat { background: rgba(255,255,255,.16); border-radius: 10px; padding: 8px 14px; text-align: center; }
+    .stat b { display: block; font-size: 1.2rem; }
+    .toolbar { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin: 18px 0 12px; display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px; }
+    @media (max-width: 800px) { .toolbar { grid-template-columns: 1fr; } }
+    input, select { padding: 9px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: .95rem; width: 100%; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; }
+    .tab.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .card.done { border-color: #15803d; background: #f0fdf4; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e3a8a; }
+    .card.done .badge { background: #dcfce7; color: #15803d; }
+    .actions { display: flex; gap: 6px; }
+    .btn { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-weight: 700; cursor: pointer; text-decoration: none; text-align: center; color: #0f172a; font-size: .85rem; }
+    .btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .cfg { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin: 20px 0 40px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   </style>
 </head>
 <body>
   <header class="hero">
-    <div class="hero-inner">
+    <div class="wrap hero-flex">
       <div>
-        <h1>Trang Chính · Chọn Đề Tiếng Anh Lớp 5 (de1 – de100)</h1>
-        <p>Trình độ A2 · 70 câu / đề · 60 phút · Lưu tiến độ trực tiếp trên trình duyệt (không cần máy chủ).</p>
+        <h1 style="margin:0;">Trang Chính · Chọn Đề Tiếng Anh Lớp 5 (de1 – de100)</h1>
+        <p style="margin:4px 0 0;opacity:.9;">Trình độ A2 · 70 câu / đề · 60 phút</p>
       </div>
-      <div class="stats-row">
-        <div class="stat-pill"><span class="n" id="statTotal">100</span><span class="l">Tổng số đề</span></div>
-        <div class="stat-pill"><span class="n" id="statDone">0</span><span class="l">Đã hoàn thành</span></div>
-        <div class="stat-pill"><span class="n" id="statAvg">--</span><span class="l">Điểm TB</span></div>
+      <div class="stats">
+        <div class="stat"><b>100</b><small>Tổng số đề</small></div>
+        <div class="stat"><b id="doneCount">0</b><small>Đã làm</small></div>
+        <div class="stat"><b id="avgScore">--</b><small>Điểm TB</small></div>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="toolbar">
-      <input type="text" id="searchInput" class="input" placeholder="Tìm nhanh đề (vd: de1, de4, de42, 5)..." />
-      <select id="statusFilter" class="select">
-        <option value="all">Trạng thái: Tất cả</option>
+  <main class="wrap">
+    <div class="toolbar">
+      <input id="q" type="text" placeholder="Tìm đề (vd: de1, de4, de5)..." />
+      <select id="st">
+        <option value="all">Tất cả trạng thái</option>
         <option value="done">Đã lưu điểm</option>
         <option value="todo">Chưa làm</option>
       </select>
-      <select id="openMode" class="select">
-        <option value="tab">Mở ở tab mới</option>
-        <option value="same">Mở ngay trang hiện tại</option>
+      <select id="mode">
+        <option value="tab">Mở tab mới</option>
+        <option value="same">Mở cùng tab</option>
       </select>
-      <button type="button" id="btnResetDemo" class="btn btn-ghost">Xóa lịch sử</button>
-    </section>
+      <button id="resetBtn" class="btn" type="button">Xóa lịch sử</button>
+    </div>
 
-    <nav class="group-tabs" id="groupTabs">
-      <button class="tab-btn active" data-range="1-100">Tất cả (de1–de1
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-range="1-100">Tất cả (de1–de100)</button>
+      <button class="tab" data-range="1-20">de1–de20</button>
+      <button class="tab" data-range="21-40">de21–de40</button>
+      <button class="tab" data-range="41-60">de41–de60</button>
+      <button class="tab" data-range="61-80">de61–de80</button>
+      <button class="tab" data-range="81-100">de81–de100</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="cfg">
+      <strong>Đường dẫn đề:</strong>
+      <input id="tpl" type="text" value="./{id}/index.html" style="max-width:240px;" />
+      <button id="saveTpl" class="btn primary" type="button" style="flex:0 0 auto;">Áp dụng</button>
+      <button id="flatTpl" class="btn" type="button" style="flex:0 0 auto;">Dùng ./de1.html</button>
+    </div>
+  </main>
+
+  <script>
+    const KEY_SCORES = "de_lop5_scores_v1";
+    const KEY_TPL = "de_lop5_tpl_v1";
+    let range = "1-100";
+    let tpl = localStorage.getItem(KEY_TPL) || "./{id}/index.html";
+    document.getElementById("tpl").value = tpl;
+
+    function loadScores() {
+      try { return JSON.parse(localStorage.getItem(KEY_SCORES) || "{}"); } catch { return {}; }
+    }
+
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const st = document.getElementById("st").value;
+      const target = document.getElementById("mode").value === "tab" ? 'target="_blank" rel="noopener"' : "";
+      const [minN, maxN] = range.split("-").map(Number);
+      const scores = loadScores();
+
+      const vals = Object.values(scores).map(Number).filter(n => !Number.isNaN(n));
+      document.getElementById("doneCount").textContent = vals.length;
+      document.getElementById("avgScore").textContent = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2) : "--";
+
+      const items = [];
+      for (let n = minN; n <= maxN; n++) {
+        const id = "de" + n;
+        const has = scores[id] !== undefined;
+        if (st === "done" && !has) continue;
+        if (st === "todo" && has) continue;
+        if (q && !(id.includes(q) || String(n).includes(q))) continue;
+        const href = tpl.split("{id}").join(id).split("{n}").join(String(n));
+        items.push(`
+          <div class="card ${has ? "done" : ""}">
+            <div class="top"><strong>${id}</strong><span class="badge">${has ? scores[id] + " đ" : "A2"}</span></div>
+            <small style="color:#475569;">70 câu · 60 phút</small>
+            <div class="actions">
+              <a class="btn primary" href="${href}" ${target}>Làm bài</a>
+              <button class="btn" type="button" data-id="${id}">Điểm</button>
+            </div>
+          </div>
+        `);
+      }
+      document.getElementById("grid").innerHTML = items.join("") || "<p>Không có đề phù hợp.</p>";
+
+      document.querySelectorAll("[data-id]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.id;
+          const v = prompt("Nhập điểm (0-10, để trống để xóa) cho " + id + ":", scores[id] ?? "");
+          if (v === null) return;
+          if (v.trim() === "") delete scores[id];
+          else {
+            const num = Number(v);
+            if (Number.isNaN(num) || num < 0 || num > 10) return alert("Điểm không hợp lệ.");
+            scores[id] = num.toFixed(2);
+          }
+          localStorage.setItem(KEY_SCORES, JSON.stringify(scores));
+          render();
+        };
+      });
+    }
+
+    document.getElementById("q").oninput = render;
+    document.getElementById("st").onchange = render;
+    document.getElementById("mode").onchange = render;
+    document.querySelectorAll(".tab").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        range = b.dataset.range;
+        render();
+      };
+    });
+    document.getElementById("saveTpl").onclick = () => {
+      tpl = document.getElementById("tpl").value.trim() || "./{id}/index.html";
+      localStorage.setItem(KEY_TPL, tpl);
+      render();
+    };
+    document.getElementById("flatTpl").onclick = () => {
+      tpl = "./{id}.html";
+      document.getElementById("tpl").value = tpl;
+      localStorage.setItem(KEY_TPL, tpl);
+      render();
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      if (confirm("Xóa toàn bộ điểm đã lưu?")) { localStorage.removeItem(KEY_SCORES); render(); }
+    };
+    render();
+  </script>
+</body>
+</html>
